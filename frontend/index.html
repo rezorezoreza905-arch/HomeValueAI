@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="HomeValue AI — an educational housing estimate demo.">
+<title>HomeValue AI</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#14243a;background:#f4f7fb;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1080px;margin:auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:54px}.brand{font-weight:800;font-size:1.2rem;letter-spacing:-.03em}.tag{color:#60738c;font-size:.9rem}
+.hero{background:linear-gradient(120deg,#10243e,#245b86);color:white;padding:48px;border-radius:24px}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:0 0 14px}.hero p{max-width:650px;color:#dce8f4;line-height:1.7;margin:0}
+.panel{background:white;border:1px solid #e4eaf2;border-radius:20px;padding:28px;margin-top:22px;box-shadow:0 12px 35px #18324d0a}
+h2{margin:0 0 8px;font-size:1.35rem}.muted{color:#65768b;line-height:1.6}.country-row{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.country{border:1px solid #d6dfeb;border-radius:12px;padding:11px 15px;background:#fff;color:#20364f;font:inherit}.country.active{border-color:#2563a6;background:#edf5ff}.country:disabled{opacity:.55}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}label{display:grid;gap:7px;font-size:.9rem;color:#42556d}input{width:100%;border:1px solid #d6dfeb;border-radius:10px;padding:12px;font:inherit;color:#14243a}input:focus{outline:2px solid #9dc6f2;border-color:#3879b9}
+button[type=submit]{grid-column:1/-1;background:#1e5b91;color:white;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+#result{display:none;margin-top:20px;background:#eef6ff;border-radius:14px;padding:20px}#price{font-size:2rem;font-weight:800;color:#174e83}.notice{font-size:.85rem;color:#65768b;line-height:1.6;margin-top:18px}
+footer{padding:28px 4px;color:#718096;font-size:.85rem}
+@media(max-width:640px){.wrap{padding:18px 14px 40px}header{margin-bottom:28px}.hero{padding:30px 24px}.panel{padding:20px}form{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="wrap">
+<header><div class="brand">⌂ HomeValue AI</div><div class="tag">Housing insights · Early access</div></header>
+<section class="hero"><h1>Understand a place.<br>Estimate its value.</h1><p>An experimental machine-learning demo for exploring historical housing data. Choose a supported market to get started.</p></section>
+<section class="panel">
+<h2>Select a market</h2><p class="muted">Only validated markets can produce estimates. More countries will be enabled after local data and models are tested.</p>
+<div class="country-row"><button class="country active" type="button">🇺🇸 United States · California</button><button class="country" type="button" disabled>🇩🇪 Germany · Coming soon</button><button class="country" type="button" disabled>🇨🇦 Canada · Coming soon</button></div>
+<h2>California district data</h2><p class="muted">Enter average characteristics for a California census district — not details of an individual home.</p>
+<form id="estimate-form">
+<label>Median income (× $10,000)<input name="median_income" type="number" min=".1" max="20" step=".1" value="5" required></label>
+<label>Average house age (years)<input name="house_age" type="number" min="0" max="60" step="1" value="25" required></label>
+<label>Average rooms per household<input name="average_rooms" type="number" min=".1" max="20" step=".1" value="5" required></label>
+<label>Average bedrooms per household<input name="average_bedrooms" type="number" min="0" max="10" step=".1" value="1" required></label>
+<label>District population<input name="population" type="number" min="0" max="50000" step="1" value="1000" required></label>
+<label>Average household occupancy<input name="average_occupancy" type="number" min=".1" max="20" step=".1" value="3" required></label>
+<label>Latitude (California: 32–42.5)<input name="latitude" type="number" min="32" max="42.5" step=".01" value="37.5" required></label>
+<label>Longitude (California: −125 to −114)<input name="longitude" type="number" min="-125" max="-114" step=".01" value="-119.5" required></label>
+<button type="submit">Estimate historical district value</button>
+</form>
+<div id="result" role="status" aria-live="polite"><div class="muted">Estimated district median value</div><div id="price"></div><p id="disclaimer" class="muted"></p></div>
+<p id="error" class="notice" role="alert"></p>
+<p class="notice">Important: This demo uses historical California census-district data. It does not provide live market prices, individual-property valuations, or estimates for Germany or Canada. Outputs are experimental and may be inaccurate.</p>
+</section>
+<footer>© HomeValue AI · Experimental educational tool</footer>
+</main>
+<script>
+const form=document.querySelector('#estimate-form'),result=document.querySelector('#result'),error=document.querySelector('#error'),submit=form.querySelector('button[type=submit]');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();error.textContent='';result.style.display='none';submit.disabled=true;submit.textContent='Calculating…';
+ const data=Object.fromEntries(new FormData(form).entries());for(const k in data)data[k]=Number(data[k]);
+ try{
+  const response=await fetch('/api/predict/us/california',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const body=await response.json();if(!response.ok)throw new Error(body.detail||'The estimate could not be calculated.');
+  document.querySelector('#price').textContent=new Intl.NumberFormat(undefined,{style:'currency',currency:'USD',maximumFractionDigits:0}).format(body.estimate_usd);
+  document.querySelector('#disclaimer').textContent=body.disclaimer;result.style.display='block';
+ }catch(err){error.textContent=err.message+' Make sure the API server is running.'}
+ finally{submit.disabled=false;submit.textContent='Estimate historical district value'}
+});
+</script></body></html>
