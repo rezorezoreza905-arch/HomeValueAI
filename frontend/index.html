@@ -1,54 +1,92 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="خانه‌یاب هوشمند؛ جست‌وجو و ثبت مستقل آگهی خرید خانه در ایران">
-<title>خانه‌یاب هوشمند | خانه مناسب خودت را پیدا کن</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d2a">
+<title>خانه‌یاب | جست‌وجوی هوشمند خرید خانه و آپارتمان در ایران</title>
+<meta name="description" content="در خانه‌یاب، آگهی‌های خرید خانه و آپارتمان در شهرها و محله‌های ایران را بر اساس بودجه، متراژ و تعداد خواب جست‌وجو کنید یا ملک خود را رایگان ثبت کنید.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://homevalueai-international.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="خانه‌یاب">
+<meta property="og:title" content="خانه‌یاب | خانه مناسب خودت را پیدا کن">
+<meta property="og:description" content="جست‌وجوی هوشمند آگهی‌های خرید خانه در ایران بر اساس بودجه، شهر و ویژگی‌های ملک.">
+<meta property="og:url" content="https://homevalueai-international.onrender.com/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"خانه‌یاب","url":"https://homevalueai-international.onrender.com/","inLanguage":"fa-IR","description":"سامانه مستقل جست‌وجو و ثبت آگهی خرید ملک در ایران","potentialAction":{"@type":"SearchAction","target":"https://homevalueai-international.onrender.com/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{font-family:Vazirmatn,Tahoma,sans-serif;color:#172b3a;background:#f5f7f6;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0}.wrap{max-width:1120px;margin:auto;padding:24px 20px 60px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.brand{font-weight:800;font-size:1.35rem}.brand span{color:#16866e}.nav{display:flex;gap:10px}.nav a{color:#526a68;text-decoration:none;padding:9px 13px;border-radius:10px}
-.hero{background:linear-gradient(125deg,#123b37,#167b68);color:white;padding:48px;border-radius:26px}.eyebrow{color:#a7e6d6;font-size:.9rem}.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.35;margin:10px 0}.hero p{color:#d7eee8;max-width:680px;line-height:2;margin:0}
-.panel{background:white;border:1px solid #e4ebe8;border-radius:20px;padding:26px;margin-top:20px;box-shadow:0 10px 30px #173b3210}h2{font-size:1.3rem;margin:0 0 7px}.muted{color:#71817d;line-height:1.9;margin-top:0}
-.searchbox{display:flex;gap:10px;margin-top:18px}.searchbox input{flex:1}.field, input,select,textarea{width:100%;border:1px solid #dce5e1;border-radius:11px;padding:12px 13px;font:inherit;color:#203a35;background:white}.field:focus,input:focus,select:focus,textarea:focus{outline:2px solid #a6d9cc;border-color:#238c75}
-button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:12px 20px;font-weight:700}.primary{background:#167b68;color:white}.secondary{background:#e8f4f0;color:#176c5c}
-.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.chip{background:#f0f5f3;color:#526b64;border-radius:20px;padding:7px 12px;font-size:.85rem;cursor:pointer}
-.results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 14px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.listing{border:1px solid #e4ebe8;border-radius:16px;padding:18px}.listing h3{margin:0 0 8px;font-size:1.03rem}.price{font-weight:800;color:#147763;font-size:1.2rem;margin:12px 0}.meta{display:flex;gap:12px;flex-wrap:wrap;color:#71817d;font-size:.88rem}.desc{color:#52645f;line-height:1.8;font-size:.9rem}.empty{padding:26px;text-align:center;background:#f6f9f7;border-radius:14px;color:#667a73;line-height:2}
-form.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}label{display:grid;gap:7px;color:#52645f;font-size:.9rem}label.full{grid-column:1/-1}.grid button{grid-column:1/-1}.notice{font-size:.82rem;color:#84918d;line-height:1.8;margin-top:16px}
-footer{padding:28px 4px;color:#84918d;font-size:.85rem}
-@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:32px 24px}}
-@media(max-width:560px){.wrap{padding:16px 13px 40px}.nav{display:none}.searchbox{flex-direction:column}.cards,form.grid{grid-template-columns:1fr}.hero{padding:27px 20px}.panel{padding:19px}.results-head{align-items:flex-start;flex-direction:column}}
-</style></head>
-<body><main class="wrap">
-<header><div class="brand">⌂ <span>خانه‌یاب</span> هوشمند</div><nav class="nav"><a href="#search">جست‌وجوی خانه</a><a href="#publish">ثبت آگهی</a></nav></header>
-<section class="hero"><div class="eyebrow">سامانه مستقل جست‌وجوی مسکن ایران</div><h1>خانه‌ای که می‌خواهی،<br>با چند کلمه پیدا کن.</h1><p>خواسته‌ات را محاوره‌ای بنویس؛ شهر، محله، بودجه، متراژ و تعداد اتاق را مشخص کن تا آگهی‌های ثبت‌شده در همین سایت را پیدا کنیم.</p></section>
-<section class="panel" id="search"><h2>دنبال چه خانه‌ای هستی؟</h2><p class="muted">مثلاً بنویس: آپارتمان در صادقیه تهران، ۸۰ تا ۱۰۰ متر، دو خواب، تا ۸ میلیارد تومان</p>
-<div class="searchbox"><input id="query" class="field" placeholder="مثلاً خانه‌ای در پونک، ۹۰ متر، دو خواب تا ۷ میلیارد..." aria-label="شرح خانه مورد نظر"><button class="primary" id="searchBtn">جست‌وجو کن</button></div>
-<div class="examples"><span class="chip" data-q="تهران، صادقیه، ۸۰ تا ۱۰۰ متر، دو خواب، تا ۸ میلیارد">صادقیه · دو خواب · تا ۸ میلیارد</span><span class="chip" data-q="مشهد، ۱۲۰ متر، سه خواب">مشهد · ۱۲۰ متر · سه خواب</span><span class="chip" data-q="کرج، عظیمیه، تا ۵ میلیارد">کرج · عظیمیه · تا ۵ میلیارد</span></div>
-<div class="results-head"><div><h2>آگهی‌های مناسب</h2><div id="count" class="muted">در حال بارگذاری…</div></div></div><div id="results" class="cards"></div>
+:root{font-family:Vazirmatn,Tahoma,sans-serif;color:#142d2a;background:#f6f8f6;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#142d2a;--muted:#6d7f79;--green:#147d68;--green2:#0e5e51;--mint:#dff3ec;--line:#e4ebe7;--white:#fff;--gold:#e8b86b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f8f6}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 24px}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-size:1.28rem;font-weight:900;letter-spacing:-.5px}.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:1.45rem;box-shadow:0 8px 18px #147d6830}.brand em{font-style:normal;color:var(--green)}.nav{display:flex;align-items:center;gap:30px;color:#52655e;font-size:.92rem}.nav a:hover{color:var(--green)}.nav-cta{padding:11px 18px;border:1px solid #cfe2d9;border-radius:12px;color:var(--green);font-weight:700}
+.hero-wrap{background:radial-gradient(ellipse at 82% 5%,#287d6c 0,transparent 38%),linear-gradient(118deg,#0d2927,#16463d 65%,#0d3933);color:#fff;overflow:hidden;position:relative}.hero-wrap:after{content:"";position:absolute;inset:auto -80px -250px auto;width:520px;height:520px;border:1px solid #ffffff15;border-radius:50%;box-shadow:0 0 0 50px #ffffff08,0 0 0 100px #ffffff05}.hero{position:relative;z-index:1;padding:76px 0 94px}.hero-copy{max-width:720px}.kicker{display:inline-flex;align-items:center;gap:9px;color:#b9e8d8;font-size:.9rem;font-weight:600}.kicker:before{content:"";width:22px;height:2px;background:var(--gold)}h1{font-size:clamp(2.4rem,5vw,4.35rem);line-height:1.28;letter-spacing:-1.7px;margin:20px 0 16px;font-weight:900}.hero-copy p{color:#d2e7df;font-size:1.05rem;line-height:2.1;max-width:630px;margin:0}.hero-points{display:flex;flex-wrap:wrap;gap:20px;margin-top:27px;color:#d9ece5;font-size:.87rem}.hero-points span:before{content:"✓";color:#8de0c2;margin-left:8px;font-weight:900}
+.search-card{position:relative;z-index:3;margin-top:-43px;background:#fff;border:1px solid #e8efeb;border-radius:22px;padding:24px;box-shadow:0 22px 65px #183e3018}.search-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.search-title h2{font-size:1.12rem;margin:0}.search-title small{color:var(--muted)}.search-row{display:flex;gap:10px}.search-input{flex:1;min-width:0;height:58px;border:1px solid #dce7e1;border-radius:13px;padding:0 18px;color:var(--ink);background:#fbfdfb;outline:none}.search-input:focus,.control:focus{border-color:#65ae99;box-shadow:0 0 0 3px #147d6814}.btn{border:0;border-radius:13px;padding:0 25px;min-height:52px;font-weight:800;transition:.2s}.btn-primary{background:var(--green);color:white;box-shadow:0 8px 18px #147d6826}.btn-primary:hover{background:var(--green2);transform:translateY(-1px)}.suggestions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px}.suggestions b{font-size:.8rem;color:var(--muted);font-weight:600}.chip{border:1px solid #e5ece8;background:#f8faf8;color:#526b61;border-radius:30px;padding:7px 12px;font-size:.78rem}.chip:hover{background:var(--mint);border-color:#c8e6d9;color:var(--green);cursor:pointer}
+.section{padding:70px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}.section-kicker{color:var(--green);font-size:.82rem;font-weight:800}.section-head h2{font-size:1.75rem;margin:7px 0 5px;letter-spacing:-.5px}.section-head p{margin:0;color:var(--muted);line-height:1.9;font-size:.9rem}.subtle-link{color:var(--green);font-weight:700;font-size:.88rem;white-space:nowrap}.results-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 14px;color:var(--muted);font-size:.88rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.listing{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .2s,box-shadow .2s}.listing:hover{transform:translateY(-3px);box-shadow:0 14px 35px #183e3010}.listing-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.type-tag{font-size:.74rem;background:#edf7f2;color:#26765f;border-radius:7px;padding:5px 9px}.listing h3{font-size:1rem;line-height:1.8;margin:13px 0 5px}.location{color:var(--muted);font-size:.82rem}.price{font-size:1.2rem;font-weight:900;color:var(--green);margin:15px 0 12px}.meta{display:flex;gap:15px;flex-wrap:wrap;color:#60736c;font-size:.8rem;padding:12px 0;border-top:1px solid #edf1ee}.desc{font-size:.83rem;color:#6b7b75;line-height:1.9;margin:10px 0}.contact{font-size:.82rem;color:#405a51;background:#f7faf8;border-radius:9px;padding:9px 11px}.empty{grid-column:1/-1;background:#fff;border:1px dashed #cbdcd3;border-radius:17px;padding:34px;text-align:center;color:var(--muted);line-height:2}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px}.step-num{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--mint);color:var(--green);font-weight:900}.step h3{font-size:1rem;margin:15px 0 6px}.step p{font-size:.86rem;color:var(--muted);line-height:1.9;margin:0}
+.publish{background:#eaf3ee;border-radius:24px;padding:34px;display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start}.publish-copy h2{font-size:1.8rem;line-height:1.5;margin:8px 0 12px}.publish-copy p{color:#64776e;line-height:2;font-size:.9rem}.publish-note{font-size:.78rem!important;color:#778a81!important;margin-top:18px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field-label{display:grid;gap:7px;font-size:.82rem;color:#53675d}.field-label.full{grid-column:1/-1}.control{width:100%;height:46px;border:1px solid #d7e3dc;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);outline:none}.control.textarea{height:auto;min-height:82px;padding:11px;resize:vertical}.form-grid button{grid-column:1/-1;min-height:48px}
+.faq{max-width:850px;margin:auto}.faq details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 19px;margin:10px 0}.faq summary{font-weight:700;cursor:pointer}.faq details p{color:var(--muted);line-height:2;font-size:.88rem;margin-bottom:0}
+footer{background:#102d2a;color:#c5d8d0;padding:38px 0 24px}.footer-main{display:flex;justify-content:space-between;gap:30px;align-items:start}.footer-brand{color:white;font-weight:900;font-size:1.1rem}.footer-main p{max-width:530px;color:#b5cbc1;line-height:2;font-size:.85rem}.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.84rem}.copyright{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;color:#91aaa0;font-size:.78rem}
+.status{font-size:.85rem;color:var(--green);min-height:24px;line-height:1.8}.status.error{color:#b54747}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.publish{grid-template-columns:1fr}.hero{padding:60px 0 82px}}
+@media(max-width:600px){.shell{padding:0 15px}.topbar{height:70px}.nav{gap:10px}.nav a:not(.nav-cta){display:none}.brand{font-size:1.08rem}.brand-mark{width:37px;height:37px}.hero{padding:49px 0 75px}h1{font-size:2.35rem}.hero-copy p{font-size:.92rem}.hero-points{gap:10px 16px;font-size:.78rem}.search-card{padding:17px;border-radius:17px}.search-row{flex-direction:column}.search-input{height:52px}.btn{min-height:49px}.section{padding:52px 0}.section-head{align-items:start;flex-direction:column}.section-head h2{font-size:1.45rem}.cards,.steps{grid-template-columns:1fr}.publish{padding:23px 17px}.publish-copy h2{font-size:1.5rem}.form-grid{grid-template-columns:1fr}.field-label.full{grid-column:auto}.footer-main{flex-direction:column}.suggestions b{width:100%}}
+</style>
+</head>
+<body>
+<header class="shell topbar">
+<a class="brand" href="/" aria-label="خانه‌یاب، صفحه اصلی"><span class="brand-mark">⌂</span><span>خانه<em>‌یاب</em></span></a>
+<nav class="nav" aria-label="ناوبری اصلی"><a href="#search">جست‌وجوی ملک</a><a href="#how">راهنمای استفاده</a><a href="#faq">سوالات متداول</a><a class="nav-cta" href="#publish">ثبت رایگان آگهی</a></nav>
+</header>
+<main>
+<section class="hero-wrap"><div class="shell hero"><div class="hero-copy">
+<div class="kicker">جست‌وجوی هوشمند ملک در ایران</div>
+<h1>خانه‌ای که دنبالش هستی،<br>از همین‌جا شروع می‌شود.</h1>
+<p>به‌جای ساعت‌ها گشتن، خواسته‌ات را ساده بنویس. شهر، محله، بودجه، متراژ و تعداد اتاق را مشخص کن و آگهی‌های ثبت‌شده در خانه‌یاب را یک‌جا بررسی کن.</p>
+<div class="hero-points"><span>جست‌وجو با زبان طبیعی</span><span>ثبت مستقیم آگهی</span><span>ویژه بازار مسکن ایران</span></div>
+</div></div></section>
+<div class="shell"><section class="search-card" id="search" aria-label="جست‌وجوی خانه">
+<div class="search-title"><h2>چه خانه‌ای مناسب توست؟</h2><small>جست‌وجو بر اساس نیازت</small></div>
+<div class="search-row"><input id="query" class="search-input" type="search" placeholder="مثلاً آپارتمان در پونک، ۹۰ متر، دو خواب تا ۷ میلیارد تومان" aria-label="شرح خانه مورد نظر"><button class="btn btn-primary" id="searchBtn">جست‌وجوی ملک</button></div>
+<div class="suggestions"><b>جست‌وجوهای پیشنهادی:</b><button class="chip" data-q="تهران، صادقیه، ۸۰ تا ۱۰۰ متر، دو خواب، تا ۸ میلیارد">تهران · صادقیه · دو خواب</button><button class="chip" data-q="مشهد، ۱۲۰ متر، سه خواب">مشهد · ۱۲۰ متر · سه خواب</button><button class="chip" data-q="کرج، عظیمیه، تا ۵ میلیارد">کرج · عظیمیه · تا ۵ میلیارد</button></div>
+<div class="results-head"><strong>آگهی‌های ثبت‌شده</strong><span id="count" aria-live="polite">در حال بارگذاری…</span></div>
+<div id="results" class="cards"></div>
 </section>
-<section class="panel" id="publish"><h2>ثبت آگهی ملک</h2><p class="muted">آگهی خودت را مستقیم در خانه‌یاب ثبت کن تا در جست‌وجوی کاربران نمایش داده شود.</p>
-<form class="grid" id="listingForm">
-<label class="full">عنوان آگهی<input name="title" required minlength="5" placeholder="مثلاً آپارتمان نورگیر دوخوابه نزدیک مترو"></label>
-<label>شهر<input name="city" required placeholder="تهران"></label><label>محله<input name="district" required placeholder="صادقیه"></label>
-<label>قیمت کل (تومان)<input name="price" type="number" min="1" required placeholder="8000000000"></label><label>متراژ (متر)<input name="area" type="number" min="1" required placeholder="۹۰"></label>
-<label>تعداد اتاق خواب<input name="rooms" type="number" min="0" max="20" required value="2"></label><label>نوع ملک<select name="property_type"><option>آپارتمان</option><option>خانه ویلایی</option><option>زمین</option><option>کلنگی</option></select></label>
-<label class="full">توضیحات<textarea name="description" rows="3" placeholder="ویژگی‌ها، امکانات و توضیحات ملک"></textarea></label>
-<label class="full">شماره تماس<input name="phone" required placeholder="09xxxxxxxxx" inputmode="tel"></label>
-<button class="primary" type="submit">ثبت آگهی</button></form><p id="formMessage" class="notice" role="status"></p>
-<p class="notice">در نسخه فعلی، آگهی‌ها در پایگاه داده همین سرویس ذخیره می‌شوند. برای استفاده عمومی، احراز هویت آگهی‌دهنده و نگهداری دائمی پایگاه داده باید فعال شود.</p>
+<section class="section" id="how"><div class="section-head"><div><span class="section-kicker">ساده و شفاف</span><h2>پیدا کردن خانه، در سه قدم</h2><p>از تعریف نیاز تا بررسی آگهی‌ها، مسیرت را ساده‌تر کن.</p></div></div>
+<div class="steps"><article class="step"><span class="step-num">۱</span><h3>خواسته‌ات را بنویس</h3><p>شهر، محله، محدوده قیمت، متراژ و تعداد اتاق را با زبان خودت وارد کن.</p></article><article class="step"><span class="step-num">۲</span><h3>نتایج را بررسی کن</h3><p>آگهی‌های ثبت‌شده را با اطلاعات قیمت، متراژ، تعداد خواب و موقعیت مقایسه کن.</p></article><article class="step"><span class="step-num">۳</span><h3>ملکت را ثبت کن</h3><p>اگر فروشنده یا مشاور هستی، مشخصات ملک را مستقیم در خانه‌یاب ثبت کن.</p></article></div>
 </section>
-<footer>© خانه‌یاب هوشمند · سامانه مستقل آگهی و جست‌وجوی مسکن در ایران</footer>
+<section class="publish" id="publish"><div class="publish-copy"><span class="section-kicker">برای فروشندگان و مشاوران</span><h2>ملکت را به خریدار مناسب معرفی کن.</h2><p>اطلاعات ملک را ثبت کن تا در جست‌وجوی کاربران خانه‌یاب نمایش داده شود. عنوان دقیق و توضیحات کامل کمک می‌کند خریدار انتخاب آگاهانه‌تری داشته باشد.</p><p class="publish-note">لطفاً اطلاعات واقعی و به‌روز وارد کن. پیش از هر معامله، مدارک و مشخصات ملک را حضوری بررسی کنید.</p></div>
+<form class="form-grid" id="listingForm">
+<label class="field-label full">عنوان آگهی<input class="control" name="title" required minlength="5" maxlength="120" placeholder="مثلاً آپارتمان نورگیر دوخوابه نزدیک مترو"></label>
+<label class="field-label">شهر<input class="control" name="city" required placeholder="تهران"></label><label class="field-label">محله<input class="control" name="district" required placeholder="صادقیه"></label>
+<label class="field-label">قیمت کل (تومان)<input class="control" name="price" type="number" min="1" required placeholder="8000000000"></label><label class="field-label">متراژ (متر)<input class="control" name="area" type="number" min="1" required placeholder="۹۰"></label>
+<label class="field-label">تعداد اتاق خواب<input class="control" name="rooms" type="number" min="0" max="20" required value="2"></label><label class="field-label">نوع ملک<select class="control" name="property_type"><option>آپارتمان</option><option>خانه ویلایی</option><option>زمین</option><option>کلنگی</option></select></label>
+<label class="field-label full">توضیحات ملک<textarea class="control textarea" name="description" rows="3" maxlength="2000" placeholder="امکانات، وضعیت سند و ویژگی‌های مهم ملک"></textarea></label>
+<label class="field-label full">شماره تماس<input class="control" name="phone" required minlength="8" maxlength="20" placeholder="09xxxxxxxxx" inputmode="tel"></label>
+<button class="btn btn-primary" type="submit">ثبت آگهی ملک</button><p id="formMessage" class="status full" role="status"></p>
+</form></section>
+<section class="section faq" id="faq"><div class="section-head"><div><span class="section-kicker">پاسخ پرسش‌ها</span><h2>سوالات متداول خانه‌یاب</h2><p>قبل از جست‌وجو یا ثبت آگهی، این نکات را بخوان.</p></div></div>
+<details><summary>چطور در خانه‌یاب خانه مناسب پیدا کنم؟</summary><p>در کادر جست‌وجو شهر، محله، بودجه، متراژ یا تعداد اتاق مورد نظرت را بنویس. سامانه آگهی‌های ثبت‌شده را بر اساس اطلاعات قابل تشخیص فیلتر می‌کند.</p></details>
+<details><summary>آیا خانه‌یاب به سایت‌های آگهی دیگر وابسته است؟</summary><p>خیر. خانه‌یاب یک سامانه مستقل است و آگهی‌ها مستقیماً در همین وب‌سایت ثبت می‌شوند.</p></details>
+<details><summary>چطور ملک خودم را آگهی کنم؟</summary><p>فرم ثبت آگهی را تکمیل کن. عنوان، شهر، محله، قیمت، متراژ، تعداد اتاق و شماره تماس برای ثبت آگهی لازم است.</p></details>
+<details><summary>آیا اطلاعات آگهی‌ها تضمین‌شده است؟</summary><p>اطلاعات آگهی توسط ثبت‌کننده وارد می‌شود. پیش از پرداخت وجه یا امضای قرارداد، هویت آگهی‌دهنده، مدارک مالکیت و جزئیات ملک را مستقل بررسی کن.</p></details>
+</section>
+</div>
 </main>
+<footer><div class="shell"><div class="footer-main"><div><div class="footer-brand">خانه‌یاب | جست‌وجوی هوشمند ملک</div><p>خانه‌یاب سامانه‌ای مستقل برای ثبت و جست‌وجوی آگهی خرید ملک در ایران است. هدف ما ساده‌تر کردن مسیر پیدا کردن خانه با جست‌وجو بر اساس نیاز واقعی کاربران است.</p></div><div class="footer-links"><a href="#search">جست‌وجوی ملک</a><a href="#publish">ثبت آگهی</a><a href="#faq">سوالات متداول</a></div></div><div class="copyright">© خانه‌یاب · تمامی حقوق محفوظ است.</div></div></footer>
 <script>
-const $=s=>document.querySelector(s), fmt=n=>new Intl.NumberFormat('fa-IR').format(n), money=n=>n>=1e9?(n/1e9).toLocaleString('fa-IR',{maximumFractionDigits:2})+' میلیارد تومان':fmt(n)+' تومان';
-function card(x){return '<article class="listing"><h3>'+esc(x.title)+'</h3><div class="meta"><span>📍 '+esc(x.city)+'، '+esc(x.district)+'</span></div><div class="price">'+money(x.price)+'</div><div class="meta"><span>▧ '+fmt(x.area)+' متر</span><span>🛏 '+fmt(x.rooms)+' خواب</span><span>'+esc(x.property_type)+'</span></div><p class="desc">'+esc(x.description||'بدون توضیحات تکمیلی')+'</p><div class="meta">تماس: '+esc(x.phone)+'</div></article>'}
+const $=s=>document.querySelector(s),fmt=n=>new Intl.NumberFormat('fa-IR').format(n),money=n=>n>=1e9?(n/1e9).toLocaleString('fa-IR',{maximumFractionDigits:2})+' میلیارد تومان':fmt(n)+' تومان';
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function search(q=''){const r=await fetch('/api/listings?q='+encodeURIComponent(q));if(!r.ok)throw Error('جست‌وجو انجام نشد');const d=await r.json();$('#count').textContent=fmt(d.total)+' آگهی پیدا شد';$('#results').innerHTML=d.listings.length?d.listings.map(card).join(''):'<div class="empty" style="grid-column:1/-1">فعلاً آگهی منطبقی در سایت ثبت نشده است.<br>می‌توانی فیلترها را تغییر بدهی یا اولین آگهی را ثبت کنی.</div>'}
+function card(x){return '<article class="listing"><div class="listing-top"><span class="type-tag">'+esc(x.property_type)+'</span><span class="location">'+esc(x.city)+'، '+esc(x.district)+'</span></div><h3>'+esc(x.title)+'</h3><div class="price">'+money(x.price)+'</div><div class="meta"><span>'+fmt(x.area)+' متر</span><span>'+fmt(x.rooms)+' خواب</span></div><p class="desc">'+esc(x.description||'توضیحات بیشتری ثبت نشده است.')+'</p><div class="contact">شماره تماس: '+esc(x.phone)+'</div></article>'}
+async function search(q=''){const r=await fetch('/api/listings?q='+encodeURIComponent(q));if(!r.ok)throw Error('جست‌وجو انجام نشد');const d=await r.json();$('#count').textContent=fmt(d.total)+' آگهی';$('#results').innerHTML=d.listings.length?d.listings.map(card).join(''):'<div class="empty">هنوز آگهی منطبقی ثبت نشده است.<br>می‌توانی جست‌وجو را تغییر بدهی یا اولین آگهی را ثبت کنی.</div>'}
 $('#searchBtn').onclick=()=>search($('#query').value).catch(e=>$('#count').textContent=e.message);
 $('#query').addEventListener('keydown',e=>{if(e.key==='Enter')$('#searchBtn').click()});
 document.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{$('#query').value=x.dataset.q;$('#searchBtn').click()});
-$('#listingForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,btn=f.querySelector('button');btn.disabled=true;$('#formMessage').textContent='در حال ثبت آگهی…';const data=Object.fromEntries(new FormData(f));for(const k of ['price','area','rooms'])data[k]=Number(data[k]);try{const r=await fetch('/api/listings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok)throw Error(d.detail?.[0]?.msg||'ثبت آگهی ناموفق بود');$('#formMessage').textContent='آگهی با موفقیت ثبت شد.';f.reset();await search($('#query').value)}catch(err){$('#formMessage').textContent=err.message}finally{btn.disabled=false}});
-search().catch(()=>{$('#count').textContent='اتصال به سرور برقرار نشد'});
-</script></body></html>
+$('#listingForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,btn=f.querySelector('button');btn.disabled=true;$('#formMessage').textContent='در حال ثبت آگهی…';$('#formMessage').classList.remove('error');const data=Object.fromEntries(new FormData(f));for(const k of ['price','area','rooms'])data[k]=Number(data[k]);try{const r=await fetch('/api/listings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok)throw Error(d.detail?.[0]?.msg||'ثبت آگهی ناموفق بود');$('#formMessage').textContent='آگهی با موفقیت ثبت شد.';f.reset();await search($('#query').value)}catch(err){$('#formMessage').textContent=err.message;$('#formMessage').classList.add('error')}finally{btn.disabled=false}});
+const params=new URLSearchParams(location.search);if(params.get('q'))$('#query').value=params.get('q');search($('#query').value).catch(()=>{$('#count').textContent='اتصال به سرور برقرار نشد'});
+</script>
+</body></html>
