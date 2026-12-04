@@ -133,6 +133,10 @@ def create_listing(payload: ListingIn):
         row = conn.execute("SELECT * FROM listings WHERE id=?", (cur.lastrowid,)).fetchone()
         return dict(row)
 
+@app.get("/favicon.svg")
+def favicon():
+    return FileResponse(ROOT / "frontend" / "favicon.svg", media_type="image/svg+xml")
+
 @app.get("/")
 def home():
     return FileResponse(ROOT / "frontend" / "index.html")
