@@ -85,7 +85,7 @@ def parse_request(q: str):
 
 @app.get("/robots.txt", response_class=PlainTextResponse)
 def robots():
-    return "User-agent: *\\nAllow: /\\nDisallow: /api/\\nSitemap: https://homevalueai-international.onrender.com/sitemap.xml\\n"
+    return "User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://homevalueai-international.onrender.com/sitemap.xml\n"
 
 @app.get("/sitemap.xml")
 def sitemap():
