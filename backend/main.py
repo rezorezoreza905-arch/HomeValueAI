@@ -10,6 +10,7 @@ from contextlib import contextmanager
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
@@ -23,6 +24,7 @@ app = FastAPI(
     description="سامانه مستقل ثبت و جست‌وجوی آگهی مسکن در ایران",
 )
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
+app.add_middleware(GZipMiddleware, minimum_size=500)
 
 @contextmanager
 def db():
@@ -144,7 +146,7 @@ def favicon():
 
 @app.get("/")
 def home():
-    return FileResponse(ROOT / "frontend" / "index.html")
+    return FileResponse(ROOT / "frontend" / "index.html", headers={"Cache-Control": "public, max-age=120, stale-while-revalidate=300"})
 
 
 EXTERNAL_SOURCES = [
