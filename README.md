@@ -98,3 +98,27 @@ HomeValueAI/
 - District-level averages are not individual-home valuations.
 - The model may inherit historical geographic and socioeconomic biases.
 - Predictions outside the training distribution can be unreliable.
+
+
+## International web app (development branch)
+
+The `international-web` branch adds a responsive browser frontend and a FastAPI service.
+
+### Run locally
+
+Install the project dependencies, then start the combined website and API from the repository root:
+
+```bash
+pip install -r requirements.txt
+uvicorn backend.main:app --reload
+```
+
+Open http://127.0.0.1:8000. API health: http://127.0.0.1:8000/api/health. API docs: http://127.0.0.1:8000/docs.
+
+The web form currently supports **California only**. Germany and Canada are displayed as coming soon and do not accept predictions. The API loads the existing `artifacts/house_price_pipeline.joblib` file, so keep that tracked model artifact available in the deployment.
+
+### Deploy
+
+A Render blueprint is included in `render.yaml`. Connect this GitHub repository, select the `international-web` branch, and deploy the blueprint. The service builds from the root and starts the FastAPI app.
+
+Do not describe the current output as a live property valuation: the underlying training data are historical California census-district aggregates. Country expansion requires suitable local datasets, retraining, and independent validation first.
