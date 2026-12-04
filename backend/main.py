@@ -5,7 +5,7 @@ from contextlib import contextmanager
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +82,19 @@ def parse_request(q: str):
             criteria["district"] = district
             break
     return criteria
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def robots():
+    return "User-agent: *\\nAllow: /\\nDisallow: /api/\\nSitemap: https://homevalueai-international.onrender.com/sitemap.xml\\n"
+
+@app.get("/sitemap.xml")
+def sitemap():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://homevalueai-international.onrender.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+</urlset>"""
+    from fastapi.responses import Response
+    return Response(content=xml, media_type="application/xml")
 
 @app.get("/api/health")
 def health():
