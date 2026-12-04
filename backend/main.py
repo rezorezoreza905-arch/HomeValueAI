@@ -1,4 +1,9 @@
 from pathlib import Path
+import os
+import json
+import urllib.parse
+import urllib.request
+import urllib.error
 import re
 import sqlite3
 from contextlib import contextmanager
@@ -140,3 +145,65 @@ def favicon():
 @app.get("/")
 def home():
     return FileResponse(ROOT / "frontend" / "index.html")
+
+
+EXTERNAL_SOURCES = [
+    "divar.ir", "sheypoor.com", "kilid.com", "zoomila.com",
+    "iranfile.ir", "melkradar.com"
+]
+
+@app.get("/api/discover")
+def discover_properties(q: str = Query(default="", min_length=2, max_length=300)):
+    """
+    Search publicly indexed property listings through the Brave Search API.
+    Requires BRAVE_SEARCH_API_KEY. Results link to their original publisher.
+    """
+    api_key = os.environ.get("BRAVE_SEARCH_API_KEY", "").strip()
+    if not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="جست‌وجوی منابع بیرونی هنوز فعال نشده است؛ کلید BRAVE_SEARCH_API_KEY در تنظیمات سرور ثبت نشده."
+        )
+    query = normalize(q).strip()
+    if len(query) < 2:
+        raise HTTPException(status_code=422, detail="عبارت جست‌وجو را دقیق‌تر وارد کن.")
+    domain_query = " OR ".join("site:" + domain for domain in EXTERNAL_SOURCES)
+    search_text = f"( {domain_query} ) ملک خانه آپارتمان {query}"
+    params = urllib.parse.urlencode({"q": search_text, "count": 20, "country": "IR", "search_lang": "fa"})
+    request = urllib.request.Request(
+        "https://api.search.brave.com/res/v1/web/search?" + params,
+        headers={"Accept": "application/json", "X-Subscription-Token": api_key, "User-Agent": "KhanehYab/1.0"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        if exc.code in (401, 403):
+            raise HTTPException(status_code=502, detail="کلید سرویس جست‌وجوی بیرونی معتبر نیست یا دسترسی آن کافی نیست.")
+        raise HTTPException(status_code=502, detail="سرویس جست‌وجوی بیرونی موقتاً پاسخ‌گو نیست.")
+    except Exception:
+        raise HTTPException(status_code=502, detail="ارتباط با سرویس جست‌وجوی بیرونی برقرار نشد.")
+    results = []
+    seen = set()
+    for item in payload.get("web", {}).get("results", []):
+        url = item.get("url", "")
+        if not url.startswith("https://") or url in seen:
+            continue
+        seen.add(url)
+        host = urllib.parse.urlparse(url).netloc.lower().removeprefix("www.")
+        if not any(host == d or host.endswith("." + d) for d in EXTERNAL_SOURCES):
+            continue
+        results.append({
+            "title": item.get("title", "آگهی ملک"),
+            "url": url,
+            "description": item.get("description", ""),
+            "source": host,
+            "source_type": "web_index"
+        })
+    return {
+        "query": query,
+        "provider": "Brave Search",
+        "total": len(results),
+        "results": results,
+        "notice": "نتایج از صفحات عمومیِ نمایه‌شده به دست آمده‌اند؛ قیمت و موجودی را در منبع اصلی بررسی کن."
+    }
