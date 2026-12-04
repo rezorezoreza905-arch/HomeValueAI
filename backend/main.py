@@ -151,6 +151,8 @@ def search_listings(q: str = Query(default="", max_length=500), city: str = "", 
     sql = "SELECT * FROM listings" + (" WHERE " + " AND ".join(clauses) if clauses else "") + " ORDER BY created_at DESC LIMIT 100"
     with db() as conn:
         rows = [dict(row) for row in conn.execute(sql, values).fetchall()]
+        for row in rows:
+            row.pop("owner_key", None)
         total = conn.execute("SELECT COUNT(*) FROM listings" + (" WHERE " + " AND ".join(clauses) if clauses else ""), values).fetchone()[0]
     return {"criteria": {k:v for k,v in {"city":city,"district":district,"max_price":max_price,"min_area":min_area,"max_area":max_area,"rooms":rooms}.items() if v is not None and v != ""}, "total": total, "listings": rows}
 
