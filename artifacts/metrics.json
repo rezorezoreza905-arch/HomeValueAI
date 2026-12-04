@@ -1,0 +1,34 @@
+{
+  "selected_model": "hist_gradient_boosting",
+  "random_state": 42,
+  "test_size": 0.2,
+  "target_unit": "USD (converted from $100,000 units)",
+  "dataset": "California Housing (scikit-learn)",
+  "metrics": {
+    "dummy_baseline": {
+      "mae_usd": 87403.99224806203,
+      "rmse_usd": 117311.67105035603,
+      "r2": -0.050208628996205595
+    },
+    "random_forest": {
+      "mae_usd": 32572.9620973995,
+      "rmse_usd": 50310.48278601765,
+      "r2": 0.8068431520089246
+    },
+    "hist_gradient_boosting": {
+      "mae_usd": 29758.300239071737,
+      "rmse_usd": 44931.333654412054,
+      "r2": 0.8459393382152964
+    }
+  },
+  "features": [
+    "MedInc",
+    "HouseAge",
+    "AveRooms",
+    "AveBedrms",
+    "Population",
+    "AveOccup",
+    "Latitude",
+    "Longitude"
+  ]
+}
