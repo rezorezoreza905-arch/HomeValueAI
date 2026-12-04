@@ -37,6 +37,19 @@ footer{background:#102d2a;color:#c5d8d0;padding:38px 0 24px}.footer-main{display
 .status{font-size:.85rem;color:var(--green);min-height:24px;line-height:1.8}.status.error{color:#b54747}
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.publish{grid-template-columns:1fr}.hero{padding:60px 0 82px}}
 @media(max-width:600px){.shell{padding:0 15px}.topbar{height:70px}.nav{gap:10px}.nav a:not(.nav-cta){display:none}.brand{font-size:1.08rem}.brand-mark{width:37px;height:37px}.hero{padding:49px 0 75px}h1{font-size:2.35rem}.hero-copy p{font-size:.92rem}.hero-points{gap:10px 16px;font-size:.78rem}.search-card{padding:17px;border-radius:17px}.search-row{flex-direction:column}.search-input{height:52px}.btn{min-height:49px}.section{padding:52px 0}.section-head{align-items:start;flex-direction:column}.section-head h2{font-size:1.45rem}.cards,.steps{grid-template-columns:1fr}.publish{padding:23px 17px}.publish-copy h2{font-size:1.5rem}.form-grid{grid-template-columns:1fr}.field-label.full{grid-column:auto}.footer-main{flex-direction:column}.suggestions b{width:100%}}
+
+.external-panel{margin-top:24px;border:1px solid #dce9e2;border-radius:20px;background:linear-gradient(135deg,#f1f8f4,#fff);padding:24px}
+.external-head{display:flex;justify-content:space-between;align-items:start;gap:15px;margin-bottom:15px}
+.external-head h3{margin:0 0 6px;font-size:1.12rem}.external-head p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.8}
+.external-label{font-size:.74rem;color:#986a27;background:#fff3dc;border-radius:20px;padding:7px 11px;white-space:nowrap}
+.external-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.external-result{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}
+.external-result h4{margin:0 0 7px;font-size:.92rem;line-height:1.8}
+.external-result p{margin:0 0 10px;color:var(--muted);font-size:.8rem;line-height:1.9}
+.external-result a{color:var(--green);font-size:.82rem;font-weight:800}
+.external-status{font-size:.84rem;color:var(--muted);line-height:1.9;margin-top:12px;min-height:24px}
+@media(max-width:600px){.external-panel{padding:17px}.external-head{flex-direction:column}.external-results{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -58,6 +71,20 @@ footer{background:#102d2a;color:#c5d8d0;padding:38px 0 24px}.footer-main{display
 <div class="results-head"><strong>آگهی‌های ثبت‌شده</strong><span id="count" aria-live="polite">در حال بارگذاری…</span></div>
 <div id="results" class="cards"></div>
 </section>
+
+<section class="external-panel" id="externalSearch" aria-label="جست‌وجو در منابع بیرونی">
+  <div class="external-head">
+    <div><h3>جست‌وجو در سایت‌های دیگر</h3><p>پیدا کردن صفحات آگهیِ عمومی از منابع ملکی منتخب، جدا از آگهی‌های ثبت‌شده در خانه‌یاب</p></div>
+    <span class="external-label">منابع بیرونی · آزمایشی</span>
+  </div>
+  <div class="search-row">
+    <input id="externalQuery" class="search-input" type="search" placeholder="مثلاً آپارتمان دو خواب در پونک تا ۸ میلیارد" aria-label="جست‌وجو در منابع بیرونی">
+    <button class="btn btn-primary" id="externalSearchBtn" type="button">جست‌وجو در وب</button>
+  </div>
+  <div class="external-status" id="externalStatus" role="status">نتایج به صفحات اصلی منتشرکنندگان لینک می‌شوند؛ قیمت و موجودی را در منبع بررسی کن.</div>
+  <div class="external-results" id="externalResults"></div>
+</section>
+
 <section class="section" id="how"><div class="section-head"><div><span class="section-kicker">ساده و شفاف</span><h2>پیدا کردن خانه، در سه قدم</h2><p>از تعریف نیاز تا بررسی آگهی‌ها، مسیرت را ساده‌تر کن.</p></div></div>
 <div class="steps"><article class="step"><span class="step-num">۱</span><h3>خواسته‌ات را بنویس</h3><p>شهر، محله، محدوده قیمت، متراژ و تعداد اتاق را با زبان خودت وارد کن.</p></article><article class="step"><span class="step-num">۲</span><h3>نتایج را بررسی کن</h3><p>آگهی‌های ثبت‌شده را با اطلاعات قیمت، متراژ، تعداد خواب و موقعیت مقایسه کن.</p></article><article class="step"><span class="step-num">۳</span><h3>ملکت را ثبت کن</h3><p>اگر فروشنده یا مشاور هستی، مشخصات ملک را مستقیم در خانه‌یاب ثبت کن.</p></article></div>
 </section>
@@ -89,6 +116,12 @@ $('#searchBtn').onclick=()=>search($('#query').value).catch(e=>$('#count').textC
 $('#query').addEventListener('keydown',e=>{if(e.key==='Enter')$('#searchBtn').click()});
 document.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{$('#query').value=x.dataset.q;$('#searchBtn').click()});
 $('#listingForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,btn=f.querySelector('button');btn.disabled=true;$('#formMessage').textContent='در حال ثبت آگهی…';$('#formMessage').classList.remove('error');const data=Object.fromEntries(new FormData(f));for(const k of ['price','area','rooms'])data[k]=Number(data[k]);try{const r=await fetch('/api/listings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok)throw Error(d.detail?.[0]?.msg||'ثبت آگهی ناموفق بود');$('#formMessage').textContent='آگهی با موفقیت ثبت شد.';f.reset();await search($('#query').value)}catch(err){$('#formMessage').textContent=err.message;$('#formMessage').classList.add('error')}finally{btn.disabled=false}});
+
+function externalCard(x){return '<article class="external-result"><h4>'+esc(x.title)+'</h4><p>'+esc(x.description||'برای جزئیات آگهی، صفحهٔ اصلی منبع را باز کن.')+'</p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">مشاهده در '+esc(x.source)+' ↗</a></article>'}
+async function discover(){const q=$('#externalQuery').value.trim();if(q.length<2){$('#externalStatus').textContent='عبارت جست‌وجو را وارد کن.';return}const btn=$('#externalSearchBtn');btn.disabled=true;$('#externalStatus').textContent='در حال جست‌وجو در منابع عمومی وب…';$('#externalResults').innerHTML='';try{const r=await fetch('/api/discover?q='+encodeURIComponent(q));const d=await r.json();if(!r.ok)throw Error(d.detail||'جست‌وجوی بیرونی ناموفق بود');$('#externalStatus').textContent=fmt(d.total)+' نتیجه پیدا شد. '+d.notice;$('#externalResults').innerHTML=d.results.length?d.results.map(externalCard).join(''):'نتیجه‌ای از منابع منتخب پیدا نشد.'}catch(e){$('#externalStatus').textContent=e.message;$('#externalResults').innerHTML=''}finally{btn.disabled=false}}
+$('#externalSearchBtn').addEventListener('click',discover);
+$('#externalQuery').addEventListener('keydown',e=>{if(e.key==='Enter')discover()});
+
 const params=new URLSearchParams(location.search);if(params.get('q'))$('#query').value=params.get('q');search($('#query').value).catch(()=>{$('#count').textContent='اتصال به سرور برقرار نشد'});
 </script>
 </body></html>
