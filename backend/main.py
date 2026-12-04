@@ -6,6 +6,7 @@ import urllib.request
 import urllib.error
 import re
 import sqlite3
+import secrets
 from contextlib import contextmanager
 
 from fastapi import FastAPI, HTTPException, Query
@@ -44,7 +45,28 @@ def init_db():
             title TEXT NOT NULL, city TEXT NOT NULL, district TEXT NOT NULL,
             price INTEGER NOT NULL, area INTEGER NOT NULL, rooms INTEGER NOT NULL,
             property_type TEXT NOT NULL, description TEXT NOT NULL DEFAULT '',
-            phone TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            phone TEXT NOT NULL, owner_key TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )""")
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(listings)").fetchall()}
+        if "owner_key" not in columns:
+            conn.execute("ALTER TABLE listings ADD COLUMN owner_key TEXT")
+        conn.execute("""
+        CREATE TABLE IF NOT EXISTS conversations (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            listing_id INTEGER NOT NULL,
+            buyer_name TEXT NOT NULL,
+            buyer_key TEXT NOT NULL UNIQUE,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(listing_id) REFERENCES listings(id)
+        )""")
+        conn.execute("""
+        CREATE TABLE IF NOT EXISTS messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            conversation_id INTEGER NOT NULL,
+            sender TEXT NOT NULL,
+            body TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(conversation_id) REFERENCES conversations(id)
         )""")
 init_db()
 
@@ -134,11 +156,79 @@ def search_listings(q: str = Query(default="", max_length=500), city: str = "", 
 
 @app.post("/api/listings", status_code=201)
 def create_listing(payload: ListingIn):
+    owner_key = secrets.token_urlsafe(32)
     with db() as conn:
-        cur = conn.execute("""INSERT INTO listings(title,city,district,price,area,rooms,property_type,description,phone)
-        VALUES(?,?,?,?,?,?,?,?,?)""", (payload.title,payload.city,payload.district,payload.price,payload.area,payload.rooms,payload.property_type,payload.description,payload.phone))
-        row = conn.execute("SELECT * FROM listings WHERE id=?", (cur.lastrowid,)).fetchone()
-        return dict(row)
+        cur = conn.execute("""INSERT INTO listings(title,city,district,price,area,rooms,property_type,description,phone,owner_key)
+        VALUES(?,?,?,?,?,?,?,?,?,?)""", (payload.title,payload.city,payload.district,payload.price,payload.area,payload.rooms,payload.property_type,payload.description,payload.phone,owner_key))
+        row = dict(conn.execute("SELECT * FROM listings WHERE id=?", (cur.lastrowid,)).fetchone())
+        row.pop("owner_key", None)
+        row["owner_key"] = owner_key
+        return row
+
+class ConversationIn(BaseModel):
+    listing_id: int = Field(gt=0)
+    buyer_name: str = Field(min_length=2, max_length=80)
+    message: str = Field(min_length=2, max_length=2000)
+
+class MessageIn(BaseModel):
+    access_key: str = Field(min_length=20, max_length=200)
+    body: str = Field(min_length=1, max_length=2000)
+
+@app.post("/api/conversations", status_code=201)
+def create_conversation(payload: ConversationIn):
+    buyer_key = secrets.token_urlsafe(32)
+    with db() as conn:
+        listing = conn.execute("SELECT id FROM listings WHERE id=?", (payload.listing_id,)).fetchone()
+        if not listing:
+            raise HTTPException(status_code=404, detail="آگهی پیدا نشد.")
+        cur = conn.execute("INSERT INTO conversations(listing_id,buyer_name,buyer_key) VALUES(?,?,?)",
+                           (payload.listing_id, payload.buyer_name.strip(), buyer_key))
+        conn.execute("INSERT INTO messages(conversation_id,sender,body) VALUES(?,?,?)",
+                     (cur.lastrowid, "buyer", payload.message.strip()))
+        return {"conversation_id": cur.lastrowid, "access_key": buyer_key, "message": "گفت‌وگو ایجاد شد."}
+
+@app.get("/api/inbox")
+def seller_inbox(owner_key: str = Query(min_length=20, max_length=200)):
+    with db() as conn:
+        listing = conn.execute("SELECT id FROM listings WHERE owner_key=?", (owner_key,)).fetchone()
+        if not listing:
+            raise HTTPException(status_code=403, detail="کلید صندوق پیام معتبر نیست.")
+        rows = conn.execute("""
+            SELECT c.id,c.listing_id,c.buyer_name,c.created_at,
+                   (SELECT body FROM messages m WHERE m.conversation_id=c.id ORDER BY m.id DESC LIMIT 1) AS last_message,
+                   (SELECT created_at FROM messages m WHERE m.conversation_id=c.id ORDER BY m.id DESC LIMIT 1) AS last_at
+            FROM conversations c WHERE c.listing_id=? ORDER BY c.id DESC
+        """, (listing["id"],)).fetchall()
+        return {"conversations": [dict(x) for x in rows]}
+
+@app.get("/api/conversations/{conversation_id}")
+def read_conversation(conversation_id: int, access_key: str = Query(min_length=20, max_length=200)):
+    with db() as conn:
+        row = conn.execute("""
+            SELECT c.*,l.owner_key FROM conversations c JOIN listings l ON l.id=c.listing_id WHERE c.id=?
+        """, (conversation_id,)).fetchone()
+        if not row or access_key not in (row["buyer_key"], row["owner_key"]):
+            raise HTTPException(status_code=403, detail="دسترسی به این گفت‌وگو مجاز نیست.")
+        messages = conn.execute("SELECT id,sender,body,created_at FROM messages WHERE conversation_id=? ORDER BY id", (conversation_id,)).fetchall()
+        return {"conversation_id": conversation_id, "buyer_name": row["buyer_name"], "messages": [dict(x) for x in messages]}
+
+@app.post("/api/conversations/{conversation_id}/messages", status_code=201)
+def send_message(conversation_id: int, payload: MessageIn):
+    with db() as conn:
+        row = conn.execute("""
+            SELECT c.buyer_key,l.owner_key FROM conversations c JOIN listings l ON l.id=c.listing_id WHERE c.id=?
+        """, (conversation_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="گفت‌وگو پیدا نشد.")
+        if payload.access_key == row["buyer_key"]:
+            sender = "buyer"
+        elif payload.access_key == row["owner_key"]:
+            sender = "seller"
+        else:
+            raise HTTPException(status_code=403, detail="کلید دسترسی معتبر نیست.")
+        cur = conn.execute("INSERT INTO messages(conversation_id,sender,body) VALUES(?,?,?)",
+                           (conversation_id, sender, payload.body.strip()))
+        return {"id": cur.lastrowid, "sender": sender, "body": payload.body.strip()}
 
 @app.get("/favicon.svg")
 def favicon():
