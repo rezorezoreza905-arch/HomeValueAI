@@ -159,14 +159,25 @@ def discover_properties(q: str = Query(default="", min_length=2, max_length=300)
     Requires BRAVE_SEARCH_API_KEY. Results link to their original publisher.
     """
     api_key = os.environ.get("BRAVE_SEARCH_API_KEY", "").strip()
-    if not api_key:
-        raise HTTPException(
-            status_code=503,
-            detail="جست‌وجوی منابع بیرونی هنوز فعال نشده است؛ کلید BRAVE_SEARCH_API_KEY در تنظیمات سرور ثبت نشده."
-        )
     query = normalize(q).strip()
     if len(query) < 2:
         raise HTTPException(status_code=422, detail="عبارت جست‌وجو را دقیق‌تر وارد کن.")
+    if not api_key:
+        links = [
+            {"title": "جست‌وجو در دیوار", "source": "divar.ir"},
+            {"title": "جست‌وجو در شیپور", "source": "sheypoor.com"},
+            {"title": "جست‌وجو در کیلید", "source": "kilid.com"},
+            {"title": "جست‌وجو در زومیلا", "source": "zoomila.com"},
+            {"title": "جست‌وجو در ایران‌فایل", "source": "iranfile.ir"},
+            {"title": "جست‌وجو در ملک‌رادار", "source": "melkradar.com"},
+        ]
+        for item in links:
+            item["url"] = "https://www.google.com/search?" + urllib.parse.urlencode({"q": f"site:{item['source']} {query}"})
+        return {
+            "query": query, "provider": "Google public web search links",
+            "mode": "source_links", "total": len(links), "results": links,
+            "notice": "برای مشاهدهٔ آگهی‌های هر منبع، لینک آن را باز کن. دریافت و نمایش خودکار نتایج داخل خانه‌یاب به کلید API جست‌وجو نیاز دارد."
+        }
     domain_query = " OR ".join("site:" + domain for domain in EXTERNAL_SOURCES)
     search_text = f"( {domain_query} ) ملک خانه آپارتمان {query}"
     params = urllib.parse.urlencode({"q": search_text, "count": 20, "country": "IR", "search_lang": "fa"})
