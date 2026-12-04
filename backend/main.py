@@ -4,6 +4,7 @@ import sys
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,4 +79,4 @@ def estimate_california(payload: CaliforniaEstimate):
 
 @app.get("/")
 def home():
-    return {"message": "HomeValue AI API is running. Open the frontend deployment to use the website."}
+    return FileResponse(ROOT / "frontend" / "index.html")
